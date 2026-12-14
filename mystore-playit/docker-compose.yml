@@ -1,0 +1,22 @@
+version: "3.7"
+
+services:
+  app_proxy:
+    environment:
+      APP_HOST: mystore-playit_redirect_1
+      APP_PORT: 80
+      PROXY_AUTH_ADD: "false"
+
+  redirect:
+    image: nginx:alpine
+    restart: on-failure
+    command: ["/bin/sh", "-c", "echo 'server { listen 80; return 302 https://playit.gg/account; }' > /etc/nginx/conf.d/default.conf && exec nginx -g 'daemon off;'"]
+
+  playit:
+    image: ghcr.io/playit-cloud/playit-agent:latest
+    restart: unless-stopped
+    network_mode: host
+    environment:
+      SECRET_KEY_FILE: /run/playit/secret.key
+    volumes:
+      - /home/umbrel/playit/secret.key:/run/playit/secret.key:ro

@@ -1,0 +1,20 @@
+manifestVersion: 1
+id: mystore-playit
+category: networking
+name: playit.gg
+version: "1.0"
+tagline: Let friends join your game servers without port forwarding
+description: Runs the playit.gg agent. Manage tunnels at playit.gg. Clicking the app opens your playit.gg dashboard.
+releaseNotes: ""
+developer: Playit.gg
+website: https://playit.gg
+dependencies: []
+repo: https://github.com/playit-cloud/playit-agent
+support: https://playit.gg/discord
+port: 18445
+gallery: []
+path: ""
+defaultUsername: ""
+defaultPassword: ""
+submitter: Error8072
+submission: ""
